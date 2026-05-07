@@ -1,6 +1,10 @@
 // --- State Management ---
-const state = {
+var state = {
     currentView: 'home',
+    filters: {
+        denunciaSearch: '',
+        contentSearch: ''
+    },
     denuncias: [
         {
             id: 1,
@@ -36,7 +40,7 @@ const state = {
 };
 
 // --- Árvores e Pragas: Artigos ---
-const arvoresData = [
+var arvoresData = [
     {
         id: 'leucenas',
         title: 'Alerta: Invasão de Leucenas',
@@ -87,11 +91,168 @@ const arvoresData = [
     }
 ];
 
-const renderArticleDetail = (article) => {
+// --- Comunicação: Artigos ---
+const comunicacaoData = [
+    {
+        id: 'matas-ciliares',
+        title: 'Preservação das Matas Ciliares',
+        tag: 'NOTA OFICIAL',
+        color: '#2563eb',
+        icon: 'file-text',
+        date: 'Mai 2026',
+        intro: 'O COMDEMA publica novas diretrizes rígidas para proprietários rurais sobre a proteção das margens de rios locais.',
+        banner: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800',
+        sections: [
+            { icon: 'scale', title: 'Base Legal', body: 'O Código Florestal (Lei 12.651/2012) exige a preservação de matas ciliares como Áreas de Preservação Permanente (APP). Em Indaiatuba, a faixa mínima varia de 30 a 100 metros conforme a largura do rio.' },
+            { icon: 'alert-triangle', title: 'Novas Diretrizes', body: 'A partir de junho/2026, proprietários rurais com APPs degradadas terão 12 meses para apresentar Plano de Recuperação. O descumprimento pode resultar em multas de R$ 5.000 a R$ 50.000 por hectare degradado.' },
+            { icon: 'tree-deciduous', title: 'Programa de Reflorestamento', body: 'O COMDEMA em parceria com o viveiro municipal oferece até 500 mudas nativas gratuitas por propriedade para recuperação de matas ciliares. Espécies como Ingá, Embaúba e Guapuruvu são priorizadas.' },
+            { icon: 'phone', title: 'Como Regularizar', body: 'Proprietários podem agendar visita técnica gratuita pelo telefone (19) 3801-8830 ou e-mail meioambiente@indaiatuba.sp.gov.br. A equipe do COMDEMA fará o diagnóstico e orientará o plano de recuperação.' }
+        ]
+    },
+    {
+        id: 'plenaria',
+        title: 'Resultados Plenária de Maio',
+        tag: 'REUNIÃO',
+        color: '#2563eb',
+        icon: 'users',
+        date: 'Mai 2026',
+        intro: 'Confira as decisões votadas para o novo zoneamento ambiental de Indaiatuba na 24ª reunião ordinária.',
+        banner: 'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?w=800',
+        sections: [
+            { icon: 'vote', title: 'Votações Aprovadas', body: '1) Ampliação da APA do Rio Jundiaí em 45 hectares. 2) Criação de corredor ecológico entre o Parque Ecológico e o Parque da Cidade. 3) Proibição de poda drástica em IPÊs urbanos sem laudo técnico.' },
+            { icon: 'map', title: 'Novo Zoneamento', body: 'O zoneamento ambiental de 2026 reclassifica 3 áreas de expansão urbana como Zonas de Interesse Ambiental (ZIA), impedindo loteamentos em áreas de recarga de aquífero no bairro Jardim Bela Vista.' },
+            { icon: 'calendar', title: 'Próxima Reunião', body: 'A 25ª reunião ordinária está agendada para 12/06/2026, às 19h, no auditório da Secretaria de Meio Ambiente. Pauta: regulamentação de hortas comunitárias em áreas públicas.' },
+            { icon: 'hand-metal', title: 'Participe!', body: 'As plenárias são abertas ao público. Qualquer cidadão pode solicitar a palavra ao final da sessão para levantar demandas ambientais do seu bairro. Compareça e faça sua voz ser ouvida.' }
+        ]
+    },
+    {
+        id: 'poda',
+        title: 'Manual de Poda Responsável',
+        tag: 'UTILIDADE',
+        color: '#2563eb',
+        icon: 'book-open',
+        date: 'Abr 2026',
+        intro: 'Guia completo sobre quando e como solicitar a autorização da prefeitura para intervir em árvores urbanas.',
+        banner: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800',
+        sections: [
+            { icon: 'alert-circle', title: 'Quando a Poda é Necessária?', body: 'Galhos secos ou mortos que oferecem risco, galhos que tocam na fiação elétrica, obstrução de iluminação pública ou sinalização de trânsito, e raízes que danificam calçadas ou estruturas.' },
+            { icon: 'clipboard-list', title: 'Como Solicitar Autorização', body: 'Acesse o portal da prefeitura ou vá à Secretaria de Meio Ambiente com: RG, comprovante de endereço, 3 fotos da árvore (frente, lateral e detalhe do problema). O prazo de análise é de 5 a 10 dias úteis.' },
+            { icon: 'x-circle', title: 'O Que é PROIBIDO', body: 'Poda drástica (remover mais de 30% da copa), corte total sem autorização, uso de motosserra em área urbana sem alvará, e qualquer intervenção em árvores imunes ao corte (IPÊs, Paineiras e Jequitibás).' },
+            { icon: 'shield', title: 'Penalidades', body: 'Poda irregular: multa de R$ 500 a R$ 5.000. Corte não autorizado de árvore protegida: multa de R$ 10.000 a R$ 50.000 + obrigação de plantar 10 mudas compensatórias. Denúncias são anônimas.' }
+        ]
+    }
+];
+
+// --- Educação Ambiental: Artigos ---
+var educacaoData = [
+    {
+        id: 'escola-sustentavel',
+        title: 'Projeto Escola Sustentável',
+        tag: 'PROJETO',
+        color: '#059669',
+        icon: 'school',
+        date: 'Mai 2026',
+        intro: 'Como transformar o ambiente escolar em um laboratório vivo de ecologia e reciclagem.',
+        banner: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800',
+        sections: [
+            { icon: 'target', title: 'Objetivo do Projeto', body: 'Capacitar 100% das escolas municipais de Indaiatuba com hortas pedagógicas, composteiras e sistemas de coleta seletiva até 2027. Atualmente, 34 das 52 escolas já participam do programa.' },
+            { icon: 'sprout', title: 'Horta Pedagógica', body: 'Cada escola recebe um kit com caixas de cultivo, sementes de hortaliças e ervas, ferramentas infantis e manual do professor. Os alunos aprendem sobre ciclo das plantas, nutrição e responsabilidade ambiental.' },
+            { icon: 'recycle', title: 'Coleta Seletiva Escolar', body: 'Lixeiras coloridas (papel, plástico, orgânico e rejeito) são instaladas em cada sala. Os alunos são "fiscais ambientais" e monitoram a separação correta. A escola com melhor desempenho ganha prêmio no final do ano.' },
+            { icon: 'award', title: 'Como Participar', body: 'Diretores podem inscrever suas escolas pelo e-mail educaeco@indaiatuba.sp.gov.br. O COMDEMA fornece todos os materiais e capacitação para professores sem custo. Prazo: inscrições abertas o ano todo.' }
+        ]
+    },
+    {
+        id: 'compostagem',
+        title: 'Compostagem Urbana 101',
+        tag: 'TUTORIAL',
+        color: '#059669',
+        icon: 'leaf',
+        date: 'Abr 2026',
+        intro: 'Guia prático para reduzir 50% do seu lixo doméstico utilizando técnicas de compostagem em apartamentos.',
+        banner: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800',
+        sections: [
+            { icon: 'help-circle', title: 'O Que é Compostagem?', body: 'É o processo natural de decomposição de matéria orgânica (restos de comida, folhas, borra de café) que se transforma em adubo rico em nutrientes. Em apartamentos, usa-se a composteira com minhocas californianas.' },
+            { icon: 'check-circle', title: 'O Que PODE Compostar', body: 'Cascas de frutas e legumes, borra de café e filtro, cascas de ovo trituradas, folhas secas, saquinhos de chá, guardanapos usados, serragem e aparas de grama.' },
+            { icon: 'x-circle', title: 'O Que NÃO Pode', body: 'Carnes, ossos, laticínios, comida cozida com óleo, fezes de animais, plantas doentes, madeira tratada e papel plastificado. Esses itens atraem pragas e geram mau cheiro.' },
+            { icon: 'package', title: 'Kit Composteira Grátis', body: 'O COMDEMA distribui kits de composteira doméstica (3 caixas + minhocas + manual) para moradores cadastrados. Retire na sede com RG e comprovante de endereço. Limitado a 1 kit por residência.' }
+        ]
+    },
+    {
+        id: 'salto-itici',
+        title: 'Patrimônio: O Salto do Itici',
+        tag: 'PATRIMÔNIO',
+        color: '#059669',
+        icon: 'mountain',
+        date: 'Mar 2026',
+        intro: 'Uma jornada pela história natural da nossa cachoeira mais icônica e por que ela precisa de nós.',
+        banner: 'https://images.unsplash.com/photo-1432405972618-c6b0cfba8673?w=800',
+        sections: [
+            { icon: 'history', title: 'História', body: 'O Salto do Itici é uma cachoeira natural no Rio Jundiaí que dá origem ao nome de Indaiatuba (Yndaiá-tyba = "lugar de muitas palmeiras"). Era utilizada pelos povos Tupi-Guarani como ponto de encontro e pesca.' },
+            { icon: 'droplets', title: 'Situação Atual', body: 'Nos últimos 20 anos, a vazão do salto diminuiu 40% devido ao desmatamento das nascentes e aumento da captação urbana. Em meses secos, o salto chega a ficar intermitente, algo inédito na história registrada.' },
+            { icon: 'shield', title: 'Programa de Proteção', body: 'O COMDEMA lidera o Programa Nascentes Vivas, que reflorestou 12 hectares de mata ciliar ao redor das nascentes que alimentam o salto. A meta é atingir 30 hectares até 2028 para recuperar a vazão histórica.' },
+            { icon: 'map-pin', title: 'Visitação', body: 'O Salto do Itici pode ser visitado pelo Parque Ecológico aos sábados e domingos, das 8h às 17h. O acesso é gratuito e há trilha guiada (agendar pelo WhatsApp do parque). Proibido banho e uso de sabonete/shampoo.' }
+        ]
+    }
+];
+
+// --- Eventos: Artigos ---
+var eventosData = [
+    {
+        id: 'forum',
+        title: 'Fórum de Sustentabilidade',
+        tag: 'FÓRUM',
+        color: '#7c3aed',
+        icon: 'mic',
+        date: '15 Jun',
+        intro: 'Debate aberto sobre o impacto das mudanças climáticas no regime de chuvas da bacia do Rio Capivari.',
+        banner: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800',
+        sections: [
+            { icon: 'clock', title: 'Quando e Onde', body: 'Data: 15 de junho de 2026, das 9h às 17h. Local: Auditório da Secretaria de Meio Ambiente (Av. Eng. Fábio Roberto Barnabé, 2800). Entrada gratuita com inscrição prévia.' },
+            { icon: 'users', title: 'Palestrantes Confirmados', body: 'Dr. Paulo Moutinho (IPAM Amazônia) — Mudanças climáticas e cidades. Prof. Ana Lúcia Brandimarte (USP) — Recursos hídricos urbanos. Eng. Ricardo Viani (UNICAMP) — Restauração ecológica em áreas urbanas.' },
+            { icon: 'message-circle', title: 'Mesas de Debate', body: 'Mesa 1: Como Indaiatuba pode se adaptar a secas mais longas? Mesa 2: O papel dos cidadãos na gestão hídrica. Mesa 3: Arborização urbana como estratégia de resfriamento.' },
+            { icon: 'ticket', title: 'Inscrição', body: 'Vagas limitadas a 200 participantes. Inscreva-se pelo portal ou pelo e-mail eventos@indaiatuba.sp.gov.br. Emitimos certificado de participação de 8h para profissionais e estudantes.' }
+        ]
+    },
+    {
+        id: 'trilha',
+        title: 'Eco-Trilha: Nascentes Urbanas',
+        tag: 'TRILHA',
+        color: '#7c3aed',
+        icon: 'footprints',
+        date: '22 Jun',
+        intro: 'Expedição guiada para conhecer os olhos d\'água que alimentam nossos lagos. Vagas limitadas.',
+        banner: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800',
+        sections: [
+            { icon: 'map', title: 'Percurso', body: 'Trilha de 4km (dificuldade leve) saindo do Parque Ecológico, passando pelas nascentes do Córrego Barnabé e chegando ao Lago da Fazenda. Tempo estimado: 2h30 com paradas educativas.' },
+            { icon: 'shirt', title: 'O Que Levar', body: 'Calçado fechado (tênis ou bota), protetor solar, repelente, garrafa d\'água (mínimo 1L), lanche leve e câmera fotográfica. Não é permitido som mecânico, animais de estimação e descartáveis.' },
+            { icon: 'users', title: 'Para Quem', body: 'Aberta a maiores de 10 anos acompanhados de responsável. Grupos escolares têm prioridade (até 15 alunos por escola). Guias biólogos do COMDEMA acompanham todo o percurso.' },
+            { icon: 'calendar-check', title: 'Inscrição', body: 'Vagas: 30 por edição. Inscrições pelo WhatsApp (19) 99887-6543 de segunda a sexta, das 8h às 17h. Confirmação por mensagem 48h antes do evento. Gratuito.' }
+        ]
+    },
+    {
+        id: 'eco-troca',
+        title: 'Eco-Troca Solidária',
+        tag: 'SOCIAL',
+        color: '#7c3aed',
+        icon: 'repeat',
+        date: '05 Jul',
+        intro: 'Troque seus recicláveis por mudas de árvores frutíferas e nativas na Praça Dom Pedro.',
+        banner: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800',
+        sections: [
+            { icon: 'recycle', title: 'Como Funciona', body: 'Traga materiais recicláveis limpos e separados. A cada 2kg de recicláveis, você recebe 1 muda de árvore. Máximo de 5 mudas por pessoa. Aceitamos papel, papelão, plástico, metal e vidro.' },
+            { icon: 'tree-deciduous', title: 'Mudas Disponíveis', body: 'Frutíferas: Jabuticabeira, Pitangueira, Acerola e Limão-siciliano. Nativas: Ipê-amarelo, Aroeira-pimenteira, Pau-brasil e Jequitibá. Sujeito à disponibilidade no dia do evento.' },
+            { icon: 'map-pin', title: 'Local e Horário', body: 'Praça Dom Pedro II (Centro de Indaiatuba), das 8h às 14h. Ponto de referência: próximo ao coreto central. Estacionamento gratuito nas ruas adjacentes.' },
+            { icon: 'heart', title: 'Impacto Social', body: 'Os recicláveis coletados são doados à cooperativa COOPERINDAIA, gerando renda para 45 famílias catadoras. Em 2025, o Eco-Troca coletou 8 toneladas de recicláveis e distribuiu 2.300 mudas.' }
+        ]
+    }
+];
+
+// --- Renderizador Genérico de Artigo ---
+var renderArticleDetail = (article, backTo) => {
     return `
         <div class="min-h-screen bg-gray-50 pb-32 animate-fade-in">
             <div class="bg-white/80 backdrop-blur-md p-4 flex items-center gap-4 border-b sticky top-0 z-40">
-                <button onclick="router.navigate('arvores')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                <button onclick="comdemaRouter.navigate('${backTo}')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
                     <i data-lucide="arrow-left" size="20"></i>
                 </button>
                 <div>
@@ -115,7 +276,7 @@ const renderArticleDetail = (article) => {
                     </p>
                 </div>
 
-                ${article.sections.map((sec, i) => `
+                ${article.sections.map((sec) => `
                     <div class="bg-white rounded-[2rem] p-6 border border-gray-100 shadow-sm">
                         <div class="flex items-center gap-3 mb-4">
                             <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background-color: ${article.color}18">
@@ -130,11 +291,11 @@ const renderArticleDetail = (article) => {
                 <div class="rounded-[2rem] p-6 text-white shadow-xl" style="background: linear-gradient(135deg, ${article.color}ee, ${article.color}99)">
                     <div class="flex items-center gap-3 mb-3">
                         <i data-lucide="megaphone" size="20"></i>
-                        <span class="font-black text-sm uppercase tracking-wider">Identificou um problema?</span>
+                        <span class="font-black text-sm uppercase tracking-wider">Quer ajudar?</span>
                     </div>
-                    <p class="text-white/80 text-xs leading-relaxed mb-4">Use o portal para alertar o COMDEMA. Sua denúncia pode salvar árvores e proteger o meio ambiente de Indaiatuba.</p>
-                    <button onclick="router.navigate('denuncia')" class="w-full bg-white/20 hover:bg-white/30 border border-white/30 text-white font-black py-3 rounded-2xl text-sm transition-all active:scale-95">
-                        FAZER DENÚNCIA AGORA
+                    <p class="text-white/80 text-xs leading-relaxed mb-4">Use o portal para alertar o COMDEMA ou se voluntarie para atuar diretamente na proteção ambiental de Indaiatuba.</p>
+                    <button onclick="comdemaRouter.navigate('denuncia')" class="w-full bg-white/20 hover:bg-white/30 border border-white/30 text-white font-black py-3 rounded-2xl text-sm transition-all active:scale-95">
+                        FAZER DENÚNCIA
                     </button>
                 </div>
             </div>
@@ -144,7 +305,8 @@ const renderArticleDetail = (article) => {
 
 // --- Component Renderers ---
 
-const renderHome = () => {
+
+var renderHome = () => {
     return `
         <div class="p-4 animate-slide-in pb-10">
             <div class="mb-6 px-2">
@@ -153,12 +315,12 @@ const renderHome = () => {
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-                ${renderCard('megaphone', 'Denunciar', '#e11d48', "router.navigate('denuncia')")}
-                ${renderCard('newspaper', 'Comunicação', '#2563eb', "router.navigate('comunicacao')")}
-                ${renderCard('graduation-cap', 'Educação Ambiental', '#059669', "router.navigate('educacao')")}
-                ${renderCard('tree-deciduous', 'Árvores e Pragas', '#d97706', "router.navigate('arvores')")}
-                ${renderCard('calendar', 'Eventos', '#7c3aed', "router.navigate('eventos')")}
-                ${renderCard('users', 'Ser Voluntário', '#0891b2', "router.navigate('voluntario')")}
+                ${renderCard('megaphone', 'Denunciar', '#e11d48', "comdemaRouter.navigate('denuncia')")}
+                ${renderCard('newspaper', 'Comunicação', '#2563eb', "comdemaRouter.navigate('comunicacao')")}
+                ${renderCard('graduation-cap', 'Educação Ambiental', '#059669', "comdemaRouter.navigate('educacao')")}
+                ${renderCard('tree-deciduous', 'Árvores e Pragas', '#d97706', "comdemaRouter.navigate('arvores')")}
+                ${renderCard('calendar', 'Eventos', '#7c3aed', "comdemaRouter.navigate('eventos')")}
+                ${renderCard('users', 'Ser Voluntário', '#0891b2', "comdemaRouter.navigate('voluntario')")}
             </div>
 
             <div class="bg-gradient-to-br from-green-50 to-white rounded-3xl border border-green-100 overflow-hidden shadow-sm relative group">
@@ -171,7 +333,7 @@ const renderHome = () => {
                 <div class="p-5">
                     <h3 class="text-xl font-black text-gray-800 mb-2">Plantio no Parque Ecológico</h3>
                     <p class="text-sm text-gray-500 mb-6 leading-relaxed">Junte-se ao COMDEMA para o maior mutirão de reflorestamento urbano da história de Indaiatuba.</p>
-                    <button class="w-full bg-white border border-gray-200 rounded-2xl p-4 flex justify-between items-center hover:bg-gray-50 transition-colors shadow-sm">
+                    <button onclick="comdemaRouter.navigate('eventos')" class="w-full bg-white border border-gray-200 rounded-2xl p-4 flex justify-between items-center hover:bg-gray-50 transition-colors shadow-sm">
                         <span class="font-bold text-gray-700">Ver cronograma completo</span>
                         <i data-lucide="chevron-right" size="20" class="text-green-600"></i>
                     </button>
@@ -232,7 +394,7 @@ const renderHome = () => {
     `;
 };
 
-const renderCard = (icon, title, color, onClick) => {
+var renderCard = (icon, title, color, onClick) => {
     return `
         <button 
             onclick="${onClick}"
@@ -247,13 +409,20 @@ const renderCard = (icon, title, color, onClick) => {
     `;
 };
 
-const renderDenuncia = () => {
-    const sortedDenuncias = [...state.denuncias].sort((a, b) => b.likes - a.likes);
+var renderDenuncia = () => {
+    // Filter by search query
+    const filteredDenuncias = state.denuncias.filter(d => 
+        d.local.toLowerCase().includes(state.filters.denunciaSearch.toLowerCase()) ||
+        d.categoria.toLowerCase().includes(state.filters.denunciaSearch.toLowerCase()) ||
+        d.descricao.toLowerCase().includes(state.filters.denunciaSearch.toLowerCase())
+    );
+    
+    const sortedDenuncias = [...filteredDenuncias].sort((a, b) => b.likes - a.likes);
 
     return `
         <div class="min-h-screen bg-gray-50 pb-32 animate-fade-in">
             <div class="bg-white/80 backdrop-blur-md p-4 flex items-center gap-4 border-b sticky top-0 z-40">
-                <button onclick="router.navigate('home')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                <button onclick="comdemaRouter.navigate('home')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
                     <i data-lucide="arrow-left" size="20"></i>
                 </button>
                 <h2 class="text-xl font-black text-gray-800 tracking-tight">Voz do Cidadão</h2>
@@ -284,14 +453,14 @@ const renderDenuncia = () => {
                                         placeholder="Onde está acontecendo?"
                                         class="w-full bg-gray-50 border border-gray-100 rounded-2xl p-3 pl-11 text-sm outline-none focus:bg-white focus:ring-4 focus:ring-red-500/5 focus:border-red-200 transition-all"
                                         value="${state.forms.denuncia.local}"
-                                        oninput="state.forms.denuncia.local = this.value; router.updateDenunciaButton();"
+                                        oninput="state.forms.denuncia.local = this.value; comdemaRouter.updateDenunciaButton();"
                                     />
                                 </div>
 
                                 <select 
                                     id="input-categoria"
                                     class="w-full bg-gray-50 border border-gray-100 rounded-2xl p-3 text-sm outline-none focus:bg-white focus:ring-4 focus:ring-red-500/5 focus:border-red-200 transition-all appearance-none"
-                                    onchange="state.forms.denuncia.categoria = this.value; router.updateDenunciaButton();"
+                                    onchange="state.forms.denuncia.categoria = this.value; comdemaRouter.updateDenunciaButton();"
                                 >
                                     <option value="">Selecione o tipo de ocorrência</option>
                                     <option>Descarte Irregular de Lixo</option>
@@ -308,7 +477,7 @@ const renderDenuncia = () => {
                             id="input-descricao"
                             placeholder="Descreva detalhes que ajudem a fiscalização..."
                             class="w-full bg-gray-50 border border-gray-100 rounded-2xl p-4 text-sm h-28 resize-none outline-none focus:bg-white focus:ring-4 focus:ring-red-500/5 focus:border-red-200 transition-all"
-                            oninput="state.forms.denuncia.descricao = this.value; router.updateDenunciaButton();"
+                            oninput="state.forms.denuncia.descricao = this.value; comdemaRouter.updateDenunciaButton();"
                         >${state.forms.denuncia.descricao}</textarea>
 
                         <div class="border border-gray-100 rounded-2xl overflow-hidden">
@@ -319,7 +488,7 @@ const renderDenuncia = () => {
                                     <span class="text-[10px] bg-gray-200 text-gray-400 px-2 py-0.5 rounded-full font-bold">Opcional</span>
                                 </div>
                                 <button 
-                                    onclick="router.toggleIdentidade()"
+                                    onclick="comdemaRouter.toggleIdentidade()"
                                     id="btn-toggle-identidade"
                                     class="text-[10px] font-black text-blue-600 hover:text-blue-800 transition-colors px-3 py-1 bg-blue-50 rounded-full hover:bg-blue-100"
                                 >
@@ -348,7 +517,7 @@ const renderDenuncia = () => {
 
                         <button 
                             id="btn-enviar-denuncia"
-                            onclick="router.postDenuncia()"
+                            onclick="comdemaRouter.postDenuncia()"
                             class="w-full py-4 rounded-[1.5rem] font-black text-white shadow-lg transition-all flex items-center justify-center gap-3 bg-gray-200 cursor-not-allowed shadow-none"
                         >
                             <i data-lucide="send" size="20"></i> ENVIAR PARA O CONSELHO
@@ -356,14 +525,24 @@ const renderDenuncia = () => {
                     </div>
                 </div>
 
-                <!-- Feed Destaques -->
-                <div>
-                    <div class="flex justify-between items-center mb-6 px-2">
-                        <div>
-                            <h3 class="font-black text-gray-900 text-lg tracking-tight">Denúncias Ativas</h3>
-                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Ordenado por relevância popular</p>
+                <!-- Listagem de Denúncias -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs font-black text-gray-400 uppercase tracking-[0.2em]">Alertas Recentes</h3>
+                    </div>
+
+                    <!-- Barra de Pesquisa Integrada na Lista -->
+                    <div class="relative group mb-6">
+                        <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                            <i data-lucide="search" size="16" class="text-gray-400"></i>
                         </div>
-                        <div class="bg-gray-100 p-2 rounded-lg"><i data-lucide="megaphone" size="16" class="text-gray-400"></i></div>
+                        <input 
+                            type="text" 
+                            placeholder="Buscar nos alertas..."
+                            value="${state.filters.denunciaSearch}"
+                            oninput="state.filters.denunciaSearch = this.value; comdemaRouter.render();"
+                            class="w-full bg-white/50 border border-gray-200 rounded-2xl p-4 pl-12 text-sm outline-none focus:bg-white focus:ring-4 focus:ring-red-500/5 transition-all shadow-sm"
+                        />
                     </div>
                     
                     <div class="space-y-6">
@@ -407,7 +586,7 @@ const renderDenuncia = () => {
                                     <div class="flex items-center justify-between border-t border-gray-50 pt-4">
                                         <div class="flex items-center gap-2">
                                             <button 
-                                                onclick="router.handleLike(${d.id})"
+                                                onclick="comdemaRouter.handleLike(${d.id})"
                                                 class="flex items-center gap-2 px-4 py-2 rounded-xl text-[11px] font-black transition-all ${d.likes > 20 ? 'bg-red-600 text-white shadow-lg shadow-red-100' : 'bg-gray-50 text-gray-500 hover:bg-red-50 hover:text-red-600'}"
                                             >
                                                 <i data-lucide="thumbs-up" size="16" class="${d.likes > 20 ? 'fill-white' : ''}"></i> 
@@ -419,7 +598,7 @@ const renderDenuncia = () => {
                                         </div>
                                         
                                         <button 
-                                            onclick="router.handleShare()"
+                                            onclick="comdemaRouter.handleShare()"
                                             class="p-3 text-gray-300 hover:text-green-600 hover:bg-green-50 rounded-full transition-all active:scale-90"
                                         >
                                             <i data-lucide="share-2" size="18"></i>
@@ -435,7 +614,7 @@ const renderDenuncia = () => {
     `;
 };
 
-const renderVoluntario = (sent = false) => {
+var renderVoluntario = (sent = false) => {
     if (sent) return `
         <div class="min-h-screen bg-white flex flex-col items-center justify-center p-8 text-center animate-zoom-in">
            <div class="w-24 h-24 bg-cyan-100 text-cyan-600 rounded-[2.5rem] flex items-center justify-center mb-8 shadow-xl shadow-cyan-100 animate-bounce">
@@ -443,14 +622,14 @@ const renderVoluntario = (sent = false) => {
            </div>
            <h2 class="text-3xl font-black text-gray-900 mb-4 tracking-tighter">Bem-vindo à Equipe!</h2>
            <p class="text-gray-500 mb-10 leading-relaxed font-medium">Sua vontade de ajudar Indaiatuba nos move. O conselho COMDEMA analisará seu perfil e chamará você pelo WhatsApp em até 48h.</p>
-           <button onclick="router.navigate('home')" class="bg-cyan-600 text-white font-black px-10 py-4 rounded-3xl shadow-xl shadow-cyan-100 hover:bg-cyan-700 active:scale-95 transition-all">VOLTAR AO PORTAL</button>
+           <button onclick="comdemaRouter.navigate('home')" class="bg-cyan-600 text-white font-black px-10 py-4 rounded-3xl shadow-xl shadow-cyan-100 hover:bg-cyan-700 active:scale-95 transition-all">VOLTAR AO PORTAL</button>
         </div>
     `;
 
     return `
         <div class="min-h-screen bg-gray-50 pb-24 animate-fade-in">
             <div class="bg-white/80 backdrop-blur-md p-4 flex items-center gap-4 border-b sticky top-0 z-40">
-                <button onclick="router.navigate('home')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                <button onclick="comdemaRouter.navigate('home')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
                     <i data-lucide="arrow-left" size="20"></i>
                 </button>
                 <h2 class="text-xl font-black text-gray-800 tracking-tight">Membro Voluntário</h2>
@@ -482,7 +661,7 @@ const renderVoluntario = (sent = false) => {
                     </div>
 
                     <button 
-                        onclick="router.submitVoluntario()"
+                        onclick="comdemaRouter.submitVoluntario()"
                         class="w-full bg-cyan-600 text-white font-black py-5 rounded-[2rem] shadow-xl shadow-cyan-200 hover:bg-cyan-700 hover:-translate-y-1 active:translate-y-0 transition-all uppercase tracking-widest text-sm"
                     >
                         SOLICITAR ADMISSÃO
@@ -493,21 +672,43 @@ const renderVoluntario = (sent = false) => {
     `;
 };
 
-const renderContentList = (title, items, color) => {
+var renderContentList = (title, items, color) => {
+    // Filter items based on contentSearch
+    const filteredItems = items.filter(item => 
+        item.title.toLowerCase().includes(state.filters.contentSearch.toLowerCase()) ||
+        item.desc.toLowerCase().includes(state.filters.contentSearch.toLowerCase())
+    );
+
     return `
         <div class="min-h-screen bg-gray-50 pb-24 animate-fade-in">
             <div class="bg-white/80 backdrop-blur-md p-4 flex items-center gap-4 border-b sticky top-0 z-40">
-                <button onclick="router.navigate('home')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                <button onclick="comdemaRouter.navigate('home')" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
                     <i data-lucide="arrow-left" size="20"></i>
                 </button>
                 <h2 class="text-xl font-black text-gray-800 tracking-tight">${title}</h2>
             </div>
-            <div class="p-4 space-y-4 max-w-2xl mx-auto">
-                ${items.map(item => `
-                    <div 
-                        class="bg-white rounded-[2rem] border border-gray-100 shadow-sm flex flex-col hover:shadow-md transition-all group overflow-hidden ${item.onClick ? 'cursor-pointer active:scale-[0.98]' : ''}"
-                        ${item.onClick ? `onclick="${item.onClick}"` : ''}
-                    >
+            
+            <div class="p-4 max-w-2xl mx-auto space-y-6">
+                <!-- Barra de Pesquisa de Conteúdo -->
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                        <i data-lucide="search" size="16" class="text-gray-400"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        placeholder="Pesquisar em ${title}..."
+                        value="${state.filters.contentSearch}"
+                        oninput="state.filters.contentSearch = this.value; comdemaRouter.render();"
+                        class="w-full bg-white border border-gray-100 rounded-2xl p-4 pl-12 text-sm outline-none focus:ring-4 focus:ring-blue-500/5 transition-all shadow-sm"
+                    />
+                </div>
+
+                <div class="space-y-4">
+                    ${filteredItems.map(item => `
+                        <div 
+                            class="bg-white rounded-[2rem] border border-gray-100 shadow-sm flex flex-col hover:shadow-md transition-all group overflow-hidden ${item.onClick ? 'cursor-pointer active:scale-[0.98]' : ''}"
+                            ${item.onClick ? `onclick="${item.onClick.replace('comdemaRouter.', 'comdemaRouter.')}"` : ''}
+                        >
                         ${item.image ? `
                             <div class="w-full h-36 overflow-hidden relative">
                                 <img src="${item.image}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="${item.title}" onerror="this.parentElement.style.display='none'">
@@ -538,22 +739,33 @@ const renderContentList = (title, items, color) => {
 
 // --- Router Logic ---
 
-const router = {
-    openArvore: (id) => {
-        const article = arvoresData.find(a => a.id === id);
+var comdemaRouter = {
+    openArticle: (dataSourceName, id, backTo) => {
+        const dataMap = {
+            'comunicacaoData': comunicacaoData,
+            'educacaoData': educacaoData,
+            'arvoresData': arvoresData,
+            'eventosData': eventosData,
+            'sobreData': [sobreData]
+        };
+        const dataSource = dataMap[dataSourceName];
+        if (!dataSource) return;
+        
+        const article = dataSource.find(a => a.id === id);
         if (article) {
             state.selectedArticle = article;
-            state.currentView = 'arvore-detail';
-            router.render();
-            router.updateNav();
+            state._articleBackTo = backTo;
+            state.currentView = 'article-detail';
+            comdemaRouter.render();
+            comdemaRouter.updateNav();
             document.getElementById('app-content').scrollTo(0, 0);
         }
     },
 
     navigate: (view) => {
         state.currentView = view;
-        router.render();
-        router.updateNav();
+        comdemaRouter.render();
+        comdemaRouter.updateNav();
         window.scrollTo(0, 0);
     },
 
@@ -561,7 +773,6 @@ const router = {
         const contentArea = document.getElementById('app-content');
         const floatingBtn = document.getElementById('floating-opinion');
 
-        // Toggle floating button
         if (state.currentView === 'home') {
             floatingBtn.classList.remove('hidden');
         } else {
@@ -574,53 +785,55 @@ const router = {
                 break;
             case 'denuncia':
                 contentArea.innerHTML = renderDenuncia();
-                router.updateDenunciaButton();
+                comdemaRouter.updateDenunciaButton();
                 break;
             case 'voluntario':
                 contentArea.innerHTML = renderVoluntario();
                 break;
             case 'comunicacao':
-                contentArea.innerHTML = renderContentList("Comunicação", [
-                    { title: "Preservação das Matas Ciliares", desc: "O COMDEMA publica novas diretrizes rígidas para proprietários rurais sobre a proteção das margens de rios locais.", tag: "NOTA OFICIAL" },
-                    { title: "Resultados Plenária de Maio", desc: "Confira as decisões votadas para o novo zoneamento ambiental de Indaiatuba na 24ª reunião ordinária.", tag: "REUNIÃO" },
-                    { title: "Manual de Poda Responsável", desc: "Guia completo sobre quando e como solicitar a autorização da prefeitura para intervir em árvores urbanas.", tag: "UTILIDADE" }
-                ], "#2563eb");
+                contentArea.innerHTML = renderContentList("Comunicação",
+                    comunicacaoData.map(a => ({
+                        title: a.title, desc: a.intro, tag: a.tag, date: a.date, image: a.banner,
+                        onClick: `comdemaRouter.openArticle('comunicacaoData', '${a.id}', 'comunicacao')`
+                    })), "#2563eb");
                 break;
             case 'educacao':
-                contentArea.innerHTML = renderContentList("Educação Ambiental", [
-                    { title: "Projeto Escola Sustentável", desc: "Como transformar o ambiente escolar em um laboratório vivo de ecologia e reciclagem.", tag: "PROJETO" },
-                    { title: "Compostagem Urbana 101", desc: "Guia prático para reduzir 50% do seu lixo doméstico utilizando técnicas de compostagem em apartamentos.", tag: "TUTORIAL" },
-                    { title: "Patrimônio: O Salto do Itici", desc: "Uma jornada pela história natural da nossa cachoeira mais icônica e por que ela precisa de nós.", tag: "PATRIMÔNIO" }
-                ], "#059669");
+                contentArea.innerHTML = renderContentList("Educação Ambiental",
+                    educacaoData.map(a => ({
+                        title: a.title, desc: a.intro, tag: a.tag, date: a.date, image: a.banner,
+                        onClick: `comdemaRouter.openArticle('educacaoData', '${a.id}', 'educacao')`
+                    })), "#059669");
                 break;
             case 'arvores':
                 contentArea.innerHTML = renderContentList("Árvores e Pragas",
                     arvoresData.map(a => ({
-                        title: a.title,
-                        desc: a.intro,
-                        tag: a.tag,
-                        date: a.date,
-                        image: a.banner,
-                        onClick: `router.openArvore('${a.id}')`
-                    })),
-                "#d97706");
-                break;
-            case 'arvore-detail':
-                if (state.selectedArticle) {
-                    contentArea.innerHTML = renderArticleDetail(state.selectedArticle);
-                }
+                        title: a.title, desc: a.intro, tag: a.tag, date: a.date, image: a.banner,
+                        onClick: `comdemaRouter.openArticle('arvoresData', '${a.id}', 'arvores')`
+                    })), "#d97706");
                 break;
             case 'eventos':
-                contentArea.innerHTML = renderContentList("Eventos Eco", [
-                    { title: "Fórum de Sustentabilidade", desc: "Debate aberto sobre o impacto das mudanças climáticas no regime de chuvas da bacia do Rio Capivari.", date: "15 Jun", tag: "FÓRUM" },
-                    { title: "Eco-Trilha: Nascentes Urbanas", desc: "Expedição guiada para conhecer os olhos d'água que alimentam nossos lagos. Vagas limitadas.", date: "22 Jun", tag: "TRILHA" },
-                    { title: "Eco-Troca Solidária", desc: "Troque seus recicláveis por mudas de árvores frutíferas e nativas na Praça Dom Pedro.", date: "05 Jul", tag: "SOCIAL" }
-                ], "#7c3aed");
+                contentArea.innerHTML = renderContentList("Eventos Eco",
+                    eventosData.map(a => ({
+                        title: a.title, desc: a.intro, tag: a.tag, date: a.date, image: a.banner,
+                        onClick: `comdemaRouter.openArticle('eventosData', '${a.id}', 'eventos')`
+                    })), "#7c3aed");
+                break;
+            case 'article-detail':
+                if (state.selectedArticle) {
+                    contentArea.innerHTML = renderArticleDetail(state.selectedArticle, state._articleBackTo || 'home');
+                }
+                break;
+            case 'voluntario-success':
+                contentArea.innerHTML = renderVoluntario(true);
                 break;
         }
 
         // Re-initialize icons
-        lucide.createIcons();
+        try {
+            lucide.createIcons();
+        } catch (e) {
+            console.warn("Lucide not loaded yet");
+        }
     },
 
     updateNav: () => {
@@ -663,6 +876,13 @@ const router = {
         }
     },
 
+    submitVoluntario: () => {
+        state.currentView = 'voluntario-success';
+        comdemaRouter.render();
+        comdemaRouter.updateNav();
+        window.scrollTo(0, 0);
+    },
+
     postDenuncia: () => {
         if (!state.forms.denuncia.descricao || !state.forms.denuncia.local) return;
         state.modalStep = 1;
@@ -701,14 +921,14 @@ const router = {
         state.denuncias.unshift(item);
         state.forms.denuncia = { local: '', categoria: '', descricao: '', nome: '', _showNome: false, image: null };
         ui.closePriorityModal();
-        router.render();
+        comdemaRouter.render();
     },
 
     handleLike: (id) => {
         const index = state.denuncias.findIndex(d => d.id === id);
         if (index !== -1) {
             state.denuncias[index].likes++;
-            router.render();
+            comdemaRouter.render();
         }
     },
 
@@ -726,7 +946,15 @@ const router = {
 
 // --- UI Logic ---
 
-const ui = {
+var ui = {
+    showToast: (message) => {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 3000);
+    },
     toggleMenu: () => {
         const drawer = document.getElementById('menu-drawer');
         const overlay = document.getElementById('menu-overlay');
@@ -759,7 +987,7 @@ const ui = {
     nextModalStep: () => {
         state.modalStep++;
         if (state.modalStep > 4) {
-            router.completeDenuncia();
+            comdemaRouter.completeDenuncia();
         } else {
             ui.renderPriorityStep();
         }
@@ -828,5 +1056,5 @@ const ui = {
 // --- Initialization ---
 
 document.addEventListener('DOMContentLoaded', () => {
-    router.navigate('home');
+    comdemaRouter.navigate('home');
 });
