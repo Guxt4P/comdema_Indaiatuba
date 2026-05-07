@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal COMDEMA - Indaiatuba Sustentável</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tailwind custom config for fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Prevent body scroll, use main area */
+        }
+        
+        #menu-drawer {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(-100%);
+        }
+        #menu-drawer.open {
+            transform: translateX(0);
+        }
+        #menu-overlay {
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+            opacity: 0;
+        }
+        #menu-overlay.open {
+            pointer-events: auto;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 selection:bg-blue-100 h-screen overflow-hidden">
+    <!-- Menu Drawer -->
+    <div id="menu-overlay" onclick="ui.toggleMenu()" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60]"></div>
+    <div id="menu-drawer" class="fixed top-0 left-0 bottom-0 w-[80%] max-w-xs bg-white z-[70] shadow-2xl p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex flex-col">
+                <span class="text-xs font-black text-gray-400 uppercase">Menu</span>
+                <span class="text-xl font-black text-blue-950">Navegação</span>
+            </div>
+            <button onclick="ui.toggleMenu()" class="p-2 bg-gray-50 rounded-xl text-gray-400">
+                <i data-lucide="x" size="20"></i>
+            </button>
+        </div>
+
+        <div class="space-y-4 flex-1">
+            <button onclick="router.navigate('home'); ui.toggleMenu();" class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <i data-lucide="home" class="text-blue-600"></i>
+                <span class="font-bold text-gray-700">Início</span>
+            </button>
+            <button onclick="router.navigate('denuncia'); ui.toggleMenu();" class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <i data-lucide="megaphone" class="text-red-600"></i>
+                <span class="font-bold text-gray-700">Denunciar (Alerta)</span>
+            </button>
+            <button onclick="router.navigate('voluntario'); ui.toggleMenu();" class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <i data-lucide="users" class="text-cyan-600"></i>
+                <span class="font-bold text-gray-700">Ser Voluntário</span>
+            </button>
+            <button onclick="router.navigate('eventos'); ui.toggleMenu();" class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <i data-lucide="calendar" class="text-purple-600"></i>
+                <span class="font-bold text-gray-700">Agenda Eco</span>
+            </button>
+            <div class="h-[1px] bg-gray-100 my-4"></div>
+            <button class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <i data-lucide="info" class="text-gray-400"></i>
+                <span class="font-bold text-gray-700">Sobre o COMDEMA</span>
+            </button>
+            <button class="w-full flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 transition-colors">
+                <i data-lucide="phone" class="text-gray-400"></i>
+                <span class="font-bold text-gray-700">Contato Direto</span>
+            </button>
+        </div>
+
+        <div class="pt-6 border-t border-gray-100">
+            <p class="text-[10px] text-gray-400 font-bold uppercase mb-2">Versão 1.0.4</p>
+            <p class="text-[10px] text-gray-400 leading-tight">Conselho Municipal de Defesa do Meio Ambiente de Indaiatuba.</p>
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto bg-white h-screen shadow-2xl relative flex flex-col overflow-hidden">
+        
+        <!-- Header -->
+        <header class="glass-header border-b border-gray-100 p-4 sticky top-0 z-50 shrink-0">
+            <div class="flex justify-between items-center">
+                <button onclick="ui.toggleMenu()" class="p-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="menu" size="24"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                    <img src="imgcomdema.png" alt="Portal COMDEMA" class="h-10 w-auto object-contain" />
+                    <div class="flex flex-col items-start leading-none">
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Portal</span>
+                        <span class="text-xl font-black text-blue-950 tracking-tighter">COMDEMA</span>
+                    </div>
+                </div>
+                <div class="flex gap-1.5">
+                    <div class="bg-green-600 p-2.5 rounded-xl text-white shadow-lg shadow-green-100 cursor-pointer active:scale-90 transition-all">
+                        <i data-lucide="monitor" size="18"></i>
+                    </div>
+                    <div class="bg-blue-600 p-2.5 rounded-xl text-white shadow-lg shadow-blue-100 cursor-pointer active:scale-90 transition-all">
+                        <i data-lucide="calendar-days" size="18"></i>
+                    </div>
+                    <div class="relative bg-gray-50 p-2.5 rounded-xl text-gray-400 cursor-pointer active:scale-90 transition-all border border-gray-100">
+                        <i data-lucide="bell" size="18"></i>
+                        <span class="absolute top-2 right-2 bg-red-600 w-2 h-2 rounded-full border-2 border-white"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="app-content" class="flex-1 overflow-y-auto">
+            <!-- Content will be injected here by script.js -->
+        </main>
+
+        <!-- Dock Navigation -->
+        <div class="fixed bottom-0 left-0 right-0 z-50 pointer-events-none">
+            <div class="max-w-2xl mx-auto px-6 pb-6">
+                <nav class="glass-dock border border-gray-100 rounded-[2.5rem] shadow-2xl shadow-blue-900/10 flex justify-around items-center p-3 pointer-events-auto relative">
+                    
+                    <button onclick="router.navigate('home')" id="nav-home" class="nav-item flex flex-col items-center gap-1.5 px-4 transition-all duration-300 text-gray-400 hover:text-gray-600">
+                        <div class="p-1 rounded-lg">
+                            <i data-lucide="home" size="22"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-tighter">Início</span>
+                    </button>
+
+                    <button onclick="router.navigate('voluntario')" id="nav-voluntario" class="nav-item flex flex-col items-center gap-1.5 px-4 transition-all duration-300 text-gray-400 hover:text-gray-600">
+                        <div class="p-1 rounded-lg">
+                            <i data-lucide="users" size="22"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-tighter">Membro</span>
+                    </button>
+
+                    <!-- Central Action Button -->
+                    <div class="relative -top-10 group">
+                        <div class="absolute inset-0 bg-red-400 blur-2xl opacity-20 group-hover:opacity-40 transition-opacity rounded-full"></div>
+                        <button onclick="router.navigate('denuncia')" id="nav-denuncia" class="w-20 h-20 rounded-[2rem] flex flex-col items-center justify-center text-white shadow-2xl transition-all active:scale-90 relative z-10 bg-red-600 hover:bg-red-500">
+                            <i data-lucide="megaphone" size="28" class="drop-shadow-lg"></i>
+                            <span class="text-[8px] font-black uppercase mt-1 tracking-widest">Alerta</span>
+                        </button>
+                    </div>
+
+                    <button onclick="router.navigate('eventos')" id="nav-eventos" class="nav-item flex flex-col items-center gap-1.5 px-4 transition-all duration-300 text-gray-400 hover:text-gray-600">
+                        <div class="p-1 rounded-lg">
+                            <i data-lucide="calendar" size="22"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-tighter">Agenda</span>
+                    </button>
+
+                    <button onclick="ui.toggleMenu()" class="flex flex-col items-center gap-1.5 px-4 text-gray-400 hover:text-gray-600">
+                        <div class="p-1">
+                            <i data-lucide="menu" size="22"></i>
+                        </div>
+                        <span class="text-[10px] font-black uppercase tracking-tighter">Menu</span>
+                    </button>
+
+                </nav>
+            </div>
+        </div>
+
+        <!-- Floating Opinion Button -->
+        <button id="floating-opinion" class="fixed bottom-32 right-6 bg-blue-950 text-white px-5 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-xl shadow-blue-200 animate-slide-in hover:bg-blue-900 hidden">
+            Dê sua Opinião <i data-lucide="message-square" size="16" class="text-blue-400"></i>
+        </button>
+
+    </div>
+
+    <!-- Priority Info Modal -->
+    <div id="priority-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-md z-[100] hidden flex items-center justify-center p-6">
+        <div id="priority-modal" class="bg-white w-full max-w-sm rounded-[3rem] shadow-2xl overflow-hidden animate-zoom-in">
+            <div id="priority-modal-content">
+                <!-- Content injected by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-2.5 rounded-full text-xs font-black z-50 shadow-2xl animate-zoom-in hidden">
+        LINK COPIADO PARA COMPARTILHAR! 🚀
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
