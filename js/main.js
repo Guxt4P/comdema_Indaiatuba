@@ -102,11 +102,11 @@ var comdemaRouter = {
             const id = item.id.replace('nav-', '');
             const iconDiv = item.querySelector('div');
             if (id === state.currentView) {
-                item.classList.add('text-blue-600', 'scale-110');
+                item.classList.add('text-blue-600', 'scale-110', 'active');
                 item.classList.remove('text-gray-400');
                 if (iconDiv) iconDiv.classList.add('bg-blue-50');
             } else {
-                item.classList.remove('text-blue-600', 'scale-110');
+                item.classList.remove('text-blue-600', 'scale-110', 'active');
                 item.classList.add('text-gray-400');
                 if (iconDiv) iconDiv.classList.remove('bg-blue-50');
             }
